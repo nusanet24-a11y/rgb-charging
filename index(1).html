@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050510">
+<title>RGB Charging Animation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#050510;color:white;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;overflow:hidden}
+body:before{content:"";position:fixed;inset:-50%;background:conic-gradient(from 0deg,#00eaff,#a000ff,#ff00c8,#00ff9d,#00eaff);filter:blur(100px);opacity:.17;animation:rotate 8s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.container{position:relative;text-align:center;width:100%;padding:25px}
+h2{color:#00eaff;letter-spacing:5px;text-shadow:0 0 15px #00eaff}
+.battery{width:160px;height:280px;border:5px solid #00eaff;border-radius:25px;margin:35px auto;position:relative;box-shadow:0 0 20px #00eaff,inset 0 0 20px #00eaff55;overflow:hidden}
+.battery:before{content:"";position:absolute;width:55px;height:12px;background:#00eaff;top:-16px;left:47px;border-radius:6px 6px 0 0}
+.fill{position:absolute;bottom:0;width:100%;height:50%;background:linear-gradient(0deg,#00ff88,#00eaff,#a000ff);box-shadow:0 0 30px #00eaff;animation:fill 5s ease-in-out infinite alternate}
+@keyframes fill{from{height:15%}to{height:95%}}
+.bolt{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);font-size:75px;color:white;text-shadow:0 0 15px #fff,0 0 35px #00eaff;animation:pulse .8s infinite alternate}
+@keyframes pulse{from{opacity:.5;transform:translate(-50%,-50%) scale(.85)}to{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
+.percent{font-size:55px;font-weight:bold;color:#00ffcf;text-shadow:0 0 20px #00eaff}
+.status{margin-top:15px;letter-spacing:4px;color:#bd9cff;animation:blink 1s infinite alternate}
+@keyframes blink{to{opacity:.3}}
+.footer{margin-top:45px;font-size:11px;letter-spacing:3px;color:#777}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>⚡ RGB CHARGING ⚡</h2>
+<div class="battery"><div class="fill"></div><div class="bolt">ϟ</div></div>
+<div class="percent" id="percent">50%</div>
+<div class="status">⚡ FAST CHARGING ⚡</div>
+<div class="footer">FUTURE TECHNOLOGY • RGB ENERGY</div>
+</div>
+<script>
+let level=50,direction=1;
+setInterval(()=>{level+=direction;if(level>=100)direction=-1;if(level<=10)direction=1;document.getElementById("percent").textContent=level+"%";},100);
+</script>
+</body>
+</html>
